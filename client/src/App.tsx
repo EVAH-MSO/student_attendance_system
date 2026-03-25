@@ -1,0 +1,53 @@
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/NotFound";
+import { Route, Switch } from "wouter";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import Home from "./pages/Home";
+import AdminDashboard from "./pages/AdminDashboard";
+import TeacherDashboard from "./pages/TeacherDashboard";
+import StudentDashboard from "./pages/StudentDashboard";
+import StudentManagement from "./pages/StudentManagement";
+import ClassManagement from "./pages/ClassManagement";
+import TeacherManagement from "./pages/TeacherManagement";
+import AttendanceMarking from "./pages/AttendanceMarking";
+import AttendanceHistory from "./pages/AttendanceHistory";
+import Analytics from "./pages/Analytics";
+import Reports from "./pages/Reports";
+
+function Router() {
+  return (
+    <Switch>
+      <Route path={"/"} component={Home} />
+      <Route path={"/admin/dashboard"} component={AdminDashboard} />
+      <Route path={"/admin/students"} component={StudentManagement} />
+      <Route path={"/admin/classes"} component={ClassManagement} />
+      <Route path={"/admin/teachers"} component={TeacherManagement} />
+      <Route path={"/teacher/dashboard"} component={TeacherDashboard} />
+      <Route path={"/teacher/attendance"} component={AttendanceMarking} />
+      <Route path={"/teacher/analytics"} component={Analytics} />
+      <Route path={"/student/dashboard"} component={StudentDashboard} />
+      <Route path={"/student/attendance"} component={AttendanceHistory} />
+      <Route path={"/reports"} component={Reports} />
+      <Route path={"/404"} component={NotFound} />
+      {/* Final fallback route */}
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider defaultTheme="light">
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  );
+}
+
+export default App;
